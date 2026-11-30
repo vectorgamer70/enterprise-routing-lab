@@ -1,0 +1,1722 @@
+***NEW YORK CITY***
+
+NYC-ROUTER#sh run
+Building configuration...
+
+Current configuration : 2077 bytes
+!
+version 15.1
+service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname NYC-ROUTER
+!
+!
+!
+!
+ip dhcp excluded-address 10.3.2.1 10.3.2.99
+ip dhcp excluded-address 10.3.3.1 10.3.3.99
+!
+ip dhcp pool SERVER
+ network 10.3.2.0 255.255.255.0
+ default-router 10.3.2.1
+ dns-server 8.8.8.8
+ip dhcp pool WORKSTATION
+ network 10.3.3.0 255.255.255.0
+ default-router 10.3.3.1
+ dns-server 8.8.8.8
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524U45D-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name example.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 169.254.0.3 255.255.0.0
+!
+interface GigabitEthernet0/0
+ description connection to PHL
+ ip address 172.16.1.2 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A4C:172::/64 eui-64
+ ipv6 address FD7A:3C91:B8E2:172::/64 eui-64
+ ipv6 eigrp 1
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1.1
+ encapsulation dot1Q 1
+ ip address 10.3.1.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:31::1/64
+ ipv6 address FD7A:3C91:B8E2:31::1/64
+ ipv6 eigrp 1
+!
+interface GigabitEthernet0/1.2
+ encapsulation dot1Q 2
+ ip address 10.3.2.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:32::1/64
+ ipv6 address FD7A:3C91:B8E2:32::1/64
+ ipv6 eigrp 1
+!
+interface GigabitEthernet0/1.3
+ encapsulation dot1Q 3
+ ip address 10.3.3.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:33::1/64
+ ipv6 address FD7A:3C91:B8E2:33::1/64
+ ipv6 eigrp 1
+!
+interface GigabitEthernet0/1.999
+ encapsulation dot1Q 999 native
+ no ip address
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router eigrp 1
+ network 10.3.0.0 0.0.255.255
+ network 172.16.0.0
+!
+ipv6 router eigrp 1
+ no shutdown 
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list standard VTY
+ permit host 10.10.10.57
+!
+!
+!
+!
+!
+logging 10.10.10.75
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class VTY in
+ login
+ transport input ssh
+!
+!
+!
+end
+
+
+NYC-ROUTER#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 172.16.1.1 to network 0.0.0.0
+
+     1.0.0.0/24 is subnetted, 1 subnets
+D EX    1.1.1.0/24 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+     2.0.0.0/24 is subnetted, 1 subnets
+D EX    2.2.2.0/24 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+     8.0.0.0/24 is subnetted, 1 subnets
+D EX    8.8.8.0/24 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+     10.0.0.0/8 is variably subnetted, 17 subnets, 2 masks
+D EX    10.0.0.0/24 [170/28416] via 172.16.1.1, 00:17:46, GigabitEthernet0/0
+D EX    10.1.1.0/24 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+D EX    10.1.2.0/24 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+D EX    10.1.3.0/24 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+D EX    10.1.4.0/24 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+D EX    10.1.5.0/24 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+D EX    10.2.1.0/24 [170/28416] via 172.16.1.1, 00:17:46, GigabitEthernet0/0
+D EX    10.2.2.0/24 [170/28416] via 172.16.1.1, 00:17:46, GigabitEthernet0/0
+D EX    10.2.3.0/24 [170/28416] via 172.16.1.1, 00:17:46, GigabitEthernet0/0
+D EX    10.2.4.0/24 [170/28416] via 172.16.1.1, 00:17:46, GigabitEthernet0/0
+C       10.3.1.0/24 is directly connected, GigabitEthernet0/1.1
+L       10.3.1.1/32 is directly connected, GigabitEthernet0/1.1
+C       10.3.2.0/24 is directly connected, GigabitEthernet0/1.2
+L       10.3.2.1/32 is directly connected, GigabitEthernet0/1.2
+C       10.3.3.0/24 is directly connected, GigabitEthernet0/1.3
+L       10.3.3.1/32 is directly connected, GigabitEthernet0/1.3
+D EX    10.10.10.0/24 [170/28416] via 172.16.1.1, 00:16:57, GigabitEthernet0/0
+     169.254.0.0/16 is variably subnetted, 3 subnets, 2 masks
+C       169.254.0.0/16 is directly connected, Loopback0
+L       169.254.0.3/32 is directly connected, Loopback0
+D EX    169.254.1.1/32 [170/28416] via 172.16.1.1, 00:16:47, GigabitEthernet0/0
+     172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks
+C       172.16.1.0/24 is directly connected, GigabitEthernet0/0
+L       172.16.1.2/32 is directly connected, GigabitEthernet0/0
+D*EX 0.0.0.0/0 [170/28416] via 172.16.1.1, 00:16:57, GigabitEthernet0/0
+
+NYC-ROUTER#sh ipv6 route
+IPv6 Routing Table - 31 entries
+Codes: C - Connected, L - Local, S - Static, R - RIP, B - BGP
+       U - Per-user Static route, M - MIPv6
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       D - EIGRP, EX - EIGRP external
+EX  ::/0 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  2001:DB8:7A4C:4::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  2001:DB8:7A4C:10::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  2001:DB8:7A4C:11::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  2001:DB8:7A4C:12::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  2001:DB8:7A4C:13::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  2001:DB8:7A4C:14::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  2001:DB8:7A4C:15::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+C   2001:DB8:7A4C:31::/64 [0/0]
+     via GigabitEthernet0/1.1, directly connected
+L   2001:DB8:7A4C:31::1/128 [0/0]
+     via GigabitEthernet0/1.1, receive
+C   2001:DB8:7A4C:32::/64 [0/0]
+     via GigabitEthernet0/1.2, directly connected
+L   2001:DB8:7A4C:32::1/128 [0/0]
+     via GigabitEthernet0/1.2, receive
+C   2001:DB8:7A4C:33::/64 [0/0]
+     via GigabitEthernet0/1.3, directly connected
+L   2001:DB8:7A4C:33::1/128 [0/0]
+     via GigabitEthernet0/1.3, receive
+C   2001:DB8:7A4C:172::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:7A4C:172:2D0:58FF:FE85:6101/128 [0/0]
+     via GigabitEthernet0/0, receive
+EX  FD7A:3C91:B8E2:10::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  FD7A:3C91:B8E2:11::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  FD7A:3C91:B8E2:12::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  FD7A:3C91:B8E2:13::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  FD7A:3C91:B8E2:14::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+EX  FD7A:3C91:B8E2:15::/64 [170/28416]
+     via FE80::2E0:A3FF:FE81:1303, GigabitEthernet0/0
+C   FD7A:3C91:B8E2:31::/64 [0/0]
+     via GigabitEthernet0/1.1, directly connected
+L   FD7A:3C91:B8E2:31::1/128 [0/0]
+     via GigabitEthernet0/1.1, receive
+C   FD7A:3C91:B8E2:32::/64 [0/0]
+     via GigabitEthernet0/1.2, directly connected
+L   FD7A:3C91:B8E2:32::1/128 [0/0]
+     via GigabitEthernet0/1.2, receive
+C   FD7A:3C91:B8E2:33::/64 [0/0]
+     via GigabitEthernet0/1.3, directly connected
+L   FD7A:3C91:B8E2:33::1/128 [0/0]
+     via GigabitEthernet0/1.3, receive
+C   FD7A:3C91:B8E2:172::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   FD7A:3C91:B8E2:172:2D0:58FF:FE85:6101/128 [0/0]
+     via GigabitEthernet0/0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+
+***PHILADELPHIA***
+PHL-ROUTER#sh run
+Building configuration...
+
+Current configuration : 2886 bytes
+!
+version 15.1
+service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname PHL-ROUTER
+!
+!
+!
+!
+ip dhcp excluded-address 10.2.2.1 10.2.2.99
+ip dhcp excluded-address 10.2.3.1 10.2.3.99
+ip dhcp excluded-address 10.2.4.1 10.2.4.99
+!
+ip dhcp pool WORKSTATION
+ network 10.2.3.0 255.255.255.0
+ default-router 10.2.3.1
+ dns-server 8.8.8.8
+ip dhcp pool SERVER
+ network 10.2.2.0 255.255.255.0
+ default-router 10.2.2.1
+ dns-server 8.8.8.8
+ip dhcp pool VOICE
+ network 10.2.4.0 255.255.255.0
+ default-router 10.2.4.1
+ dns-server 8.8.8.8
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX15243EO6-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name example.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 169.254.1.2 255.255.0.0
+!
+interface GigabitEthernet0/0
+ ip address 10.0.0.2 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A4C:FFFF::/64 eui-64
+ ipv6 address FD7A:3C91:B8E2:FFFF::/64 eui-64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1.1
+ encapsulation dot1Q 1
+ ip address 10.2.1.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:21::1/64
+ ipv6 address FD7A:3C91:B8E2:21::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.2
+ encapsulation dot1Q 2
+ ip address 10.2.2.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:22::1/64
+ ipv6 address FD7A:3C91:B8E2:22::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.3
+ encapsulation dot1Q 3
+ ip address 10.2.3.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:23::1/64
+ ipv6 address FD7A:3C91:B8E2:23::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.4
+ encapsulation dot1Q 4
+ ip address 10.2.4.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:24::1/64
+ ipv6 address FD7A:3C91:B8E2:24::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.999
+ encapsulation dot1Q 999 native
+ no ip address
+!
+interface GigabitEthernet0/2
+ description connection to NYC
+ ip address 172.16.1.1 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A4C:172::/64 eui-64
+ ipv6 address FD7A:3C91:B8E2:172::/64 eui-64
+ ipv6 eigrp 1
+!
+interface Vlan1
+ no ip address
+!
+router eigrp 1
+ redistribute ospf 1 metric 10000000 100 255 1 1500 
+ network 172.16.0.0
+!
+router ospf 1
+ log-adjacency-changes
+ redistribute eigrp 1 subnets 
+ auto-cost reference-bandwidth 100000
+ network 169.254.0.0 0.0.255.255 area 0
+ network 10.0.0.0 0.255.255.255 area 0
+!
+ipv6 router ospf 1
+ router-id 169.254.1.2
+ log-adjacency-changes
+ redistribute eigrp 1 
+!
+ipv6 router eigrp 1
+ no shutdown 
+ redistribute ospf 1  metric 10000000 100 255 1 1500 
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list standard VTY
+ permit host 10.10.10.57
+!
+!
+!
+!
+!
+logging 10.10.10.75
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class VTY in
+ login
+ transport input ssh
+!
+!
+!
+end
+
+
+PHL-ROUTER# sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.0.100 to network 0.0.0.0
+
+     1.0.0.0/24 is subnetted, 1 subnets
+O E2    1.1.1.0/24 [110/20] via 10.0.0.100, 00:19:05, GigabitEthernet0/0
+     2.0.0.0/24 is subnetted, 1 subnets
+O E2    2.2.2.0/24 [110/20] via 10.0.0.100, 00:19:05, GigabitEthernet0/0
+     8.0.0.0/24 is subnetted, 1 subnets
+O E2    8.8.8.0/24 [110/20] via 10.0.0.100, 00:19:05, GigabitEthernet0/0
+     10.0.0.0/8 is variably subnetted, 19 subnets, 2 masks
+C       10.0.0.0/24 is directly connected, GigabitEthernet0/0
+L       10.0.0.2/32 is directly connected, GigabitEthernet0/0
+O       10.1.1.0/24 [110/2000] via 10.0.0.1, 00:19:05, GigabitEthernet0/0
+O       10.1.2.0/24 [110/2000] via 10.0.0.1, 00:19:05, GigabitEthernet0/0
+O       10.1.3.0/24 [110/2000] via 10.0.0.1, 00:19:05, GigabitEthernet0/0
+O       10.1.4.0/24 [110/2000] via 10.0.0.1, 00:19:05, GigabitEthernet0/0
+O       10.1.5.0/24 [110/2000] via 10.0.0.1, 00:19:05, GigabitEthernet0/0
+C       10.2.1.0/24 is directly connected, GigabitEthernet0/1.1
+L       10.2.1.1/32 is directly connected, GigabitEthernet0/1.1
+C       10.2.2.0/24 is directly connected, GigabitEthernet0/1.2
+L       10.2.2.1/32 is directly connected, GigabitEthernet0/1.2
+C       10.2.3.0/24 is directly connected, GigabitEthernet0/1.3
+L       10.2.3.1/32 is directly connected, GigabitEthernet0/1.3
+C       10.2.4.0/24 is directly connected, GigabitEthernet0/1.4
+L       10.2.4.1/32 is directly connected, GigabitEthernet0/1.4
+D       10.3.1.0/24 [90/28416] via 172.16.1.2, 00:20:04, GigabitEthernet0/2
+D       10.3.2.0/24 [90/28416] via 172.16.1.2, 00:20:04, GigabitEthernet0/2
+D       10.3.3.0/24 [90/28416] via 172.16.1.2, 00:20:04, GigabitEthernet0/2
+O       10.10.10.0/24 [110/1100] via 10.0.0.4, 00:19:15, GigabitEthernet0/0
+     169.254.0.0/16 is variably subnetted, 3 subnets, 2 masks
+C       169.254.0.0/16 is directly connected, Loopback0
+O       169.254.1.1/32 [110/1012] via 10.0.0.1, 00:19:05, GigabitEthernet0/0
+L       169.254.1.2/32 is directly connected, Loopback0
+     172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks
+C       172.16.1.0/24 is directly connected, GigabitEthernet0/2
+L       172.16.1.1/32 is directly connected, GigabitEthernet0/2
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.100, 00:19:15, GigabitEthernet0/0
+
+PHL-ROUTER#sh ipv6 route
+IPv6 Routing Table - 45 entries
+Codes: C - Connected, L - Local, S - Static, R - RIP, B - BGP
+       U - Per-user Static route, M - MIPv6
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       D - EIGRP, EX - EIGRP external
+OE2 ::/0 [110/1]
+     via FE80::2E0:F9FF:FE98:D902, GigabitEthernet0/0
+O   2001:DB8:7A4C:4::/64 [110/1]
+     via 
+O   2001:DB8:7A4C:10::/64 [110/2]
+     via FE80::20C:CFFF:FE96:CB01, GigabitEthernet0/0
+O   2001:DB8:7A4C:11::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:12::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:13::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:14::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:15::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+C   2001:DB8:7A4C:21::/64 [0/0]
+     via GigabitEthernet0/1.1, directly connected
+L   2001:DB8:7A4C:21::1/128 [0/0]
+     via GigabitEthernet0/1.1, receive
+C   2001:DB8:7A4C:22::/64 [0/0]
+     via GigabitEthernet0/1.2, directly connected
+L   2001:DB8:7A4C:22::1/128 [0/0]
+     via GigabitEthernet0/1.2, receive
+C   2001:DB8:7A4C:23::/64 [0/0]
+     via GigabitEthernet0/1.3, directly connected
+L   2001:DB8:7A4C:23::1/128 [0/0]
+     via GigabitEthernet0/1.3, receive
+C   2001:DB8:7A4C:24::/64 [0/0]
+     via GigabitEthernet0/1.4, directly connected
+L   2001:DB8:7A4C:24::1/128 [0/0]
+     via GigabitEthernet0/1.4, receive
+D   2001:DB8:7A4C:31::/64 [90/28416]
+     via FE80::2D0:58FF:FE85:6101, GigabitEthernet0/2
+D   2001:DB8:7A4C:32::/64 [90/28416]
+     via FE80::2D0:58FF:FE85:6101, GigabitEthernet0/2
+D   2001:DB8:7A4C:33::/64 [90/28416]
+     via FE80::2D0:58FF:FE85:6101, GigabitEthernet0/2
+C   2001:DB8:7A4C:172::/64 [0/0]
+     via GigabitEthernet0/2, directly connected
+L   2001:DB8:7A4C:172:2E0:A3FF:FE81:1303/128 [0/0]
+     via GigabitEthernet0/2, receive
+C   2001:DB8:7A4C:FFFF::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:7A4C:FFFF:2E0:A3FF:FE81:1301/128 [0/0]
+     via GigabitEthernet0/0, receive
+O   FD7A:3C91:B8E2:10::/64 [110/2]
+     via FE80::20C:CFFF:FE96:CB01, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:11::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:12::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:13::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:14::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:15::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+C   FD7A:3C91:B8E2:21::/64 [0/0]
+     via GigabitEthernet0/1.1, directly connected
+L   FD7A:3C91:B8E2:21::1/128 [0/0]
+     via GigabitEthernet0/1.1, receive
+C   FD7A:3C91:B8E2:22::/64 [0/0]
+     via GigabitEthernet0/1.2, directly connected
+L   FD7A:3C91:B8E2:22::1/128 [0/0]
+     via GigabitEthernet0/1.2, receive
+C   FD7A:3C91:B8E2:23::/64 [0/0]
+     via GigabitEthernet0/1.3, directly connected
+L   FD7A:3C91:B8E2:23::1/128 [0/0]
+     via GigabitEthernet0/1.3, receive
+C   FD7A:3C91:B8E2:24::/64 [0/0]
+     via GigabitEthernet0/1.4, directly connected
+L   FD7A:3C91:B8E2:24::1/128 [0/0]
+     via GigabitEthernet0/1.4, receive
+D   FD7A:3C91:B8E2:31::/64 [90/28416]
+     via FE80::2D0:58FF:FE85:6101, GigabitEthernet0/2
+D   FD7A:3C91:B8E2:32::/64 [90/28416]
+     via FE80::2D0:58FF:FE85:6101, GigabitEthernet0/2
+D   FD7A:3C91:B8E2:33::/64 [90/28416]
+     via FE80::2D0:58FF:FE85:6101, GigabitEthernet0/2
+C   FD7A:3C91:B8E2:172::/64 [0/0]
+     via GigabitEthernet0/2, directly connected
+L   FD7A:3C91:B8E2:172:2E0:A3FF:FE81:1303/128 [0/0]
+     via GigabitEthernet0/2, receive
+C   FD7A:3C91:B8E2:FFFF::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   FD7A:3C91:B8E2:FFFF:2E0:A3FF:FE81:1301/128 [0/0]
+     via GigabitEthernet0/0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+
+***PITTSBURGH***
+PIT-ROUTER#sh run
+Building configuration...
+
+Current configuration : 2842 bytes
+!
+version 15.1
+service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname PIT-ROUTER
+!
+!
+!
+!
+ip dhcp excluded-address 10.1.2.1 10.1.2.99
+ip dhcp excluded-address 10.1.3.1 10.1.3.99
+ip dhcp excluded-address 10.1.4.1 10.1.4.99
+ip dhcp excluded-address 10.1.5.1 10.1.5.99
+!
+ip dhcp pool SERVER
+ network 10.1.2.0 255.255.255.0
+ default-router 10.1.2.1
+ dns-server 8.8.8.8
+ip dhcp pool WORKSTATION
+ network 10.1.3.0 255.255.255.0
+ default-router 10.1.3.1
+ dns-server 8.8.8.8
+ip dhcp pool WORKSTATION-2nd
+ network 10.1.4.0 255.255.255.0
+ default-router 10.1.4.1
+ dns-server 8.8.8.8
+ip dhcp pool WORKSTATION-3rd
+ network 10.1.5.0 255.255.255.0
+ default-router 10.1.5.1
+ dns-server 8.8.8.8
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX15244AM8-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name example.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 169.254.1.1 255.255.0.0
+!
+interface GigabitEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A4C:FFFF::/64 eui-64
+ ipv6 address FD7A:3C91:B8E2:FFFF::/64 eui-64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1.1
+ encapsulation dot1Q 1
+ ip address 10.1.1.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:11::1/64
+ ipv6 address FD7A:3C91:B8E2:11::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.2
+ encapsulation dot1Q 2
+ ip address 10.1.2.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:12::1/64
+ ipv6 address FD7A:3C91:B8E2:12::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.3
+ encapsulation dot1Q 3
+ ip address 10.1.3.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:13::1/64
+ ipv6 address FD7A:3C91:B8E2:13::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.4
+ encapsulation dot1Q 4
+ ip address 10.1.4.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:14::1/64
+ ipv6 address FD7A:3C91:B8E2:14::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.5
+ encapsulation dot1Q 5
+ ip address 10.1.5.1 255.255.255.0
+ ipv6 address 2001:DB8:7A4C:15::1/64
+ ipv6 address FD7A:3C91:B8E2:15::1/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1.999
+ encapsulation dot1Q 999 native
+ no ip address
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+!
+router ospf 1
+ log-adjacency-changes
+ auto-cost reference-bandwidth 100000
+ network 169.254.0.0 0.0.255.255 area 0
+ network 10.0.0.0 0.255.255.255 area 0
+!
+ipv6 router ospf 1
+ router-id 169.254.1.1
+ log-adjacency-changes
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list standard VTY
+ permit host 10.10.10.57
+!
+!
+!
+!
+!
+logging 10.10.10.75
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class VTY in
+ login
+ transport input ssh
+!
+!
+!
+end
+
+
+
+PIT-ROUTER#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.0.100 to network 0.0.0.0
+
+     1.0.0.0/24 is subnetted, 1 subnets
+O E2    1.1.1.0/24 [110/20] via 10.0.0.100, 00:20:58, GigabitEthernet0/0
+     2.0.0.0/24 is subnetted, 1 subnets
+O E2    2.2.2.0/24 [110/20] via 10.0.0.100, 00:20:58, GigabitEthernet0/0
+     8.0.0.0/24 is subnetted, 1 subnets
+O E2    8.8.8.0/24 [110/20] via 10.0.0.100, 00:20:58, GigabitEthernet0/0
+     10.0.0.0/8 is variably subnetted, 20 subnets, 2 masks
+C       10.0.0.0/24 is directly connected, GigabitEthernet0/0
+L       10.0.0.1/32 is directly connected, GigabitEthernet0/0
+C       10.1.1.0/24 is directly connected, GigabitEthernet0/1.1
+L       10.1.1.1/32 is directly connected, GigabitEthernet0/1.1
+C       10.1.2.0/24 is directly connected, GigabitEthernet0/1.2
+L       10.1.2.1/32 is directly connected, GigabitEthernet0/1.2
+C       10.1.3.0/24 is directly connected, GigabitEthernet0/1.3
+L       10.1.3.1/32 is directly connected, GigabitEthernet0/1.3
+C       10.1.4.0/24 is directly connected, GigabitEthernet0/1.4
+L       10.1.4.1/32 is directly connected, GigabitEthernet0/1.4
+C       10.1.5.0/24 is directly connected, GigabitEthernet0/1.5
+L       10.1.5.1/32 is directly connected, GigabitEthernet0/1.5
+O       10.2.1.0/24 [110/2000] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+O       10.2.2.0/24 [110/2000] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+O       10.2.3.0/24 [110/2000] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+O       10.2.4.0/24 [110/2000] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+O E2    10.3.1.0/24 [110/20] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+O E2    10.3.2.0/24 [110/20] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+O E2    10.3.3.0/24 [110/20] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+O       10.10.10.0/24 [110/1100] via 10.0.0.4, 00:20:58, GigabitEthernet0/0
+     169.254.0.0/16 is variably subnetted, 3 subnets, 2 masks
+C       169.254.0.0/16 is directly connected, Loopback0
+L       169.254.1.1/32 is directly connected, Loopback0
+O       169.254.1.2/32 [110/1012] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+     172.16.0.0/24 is subnetted, 1 subnets
+O E2    172.16.1.0/24 [110/20] via 10.0.0.2, 00:20:58, GigabitEthernet0/0
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.100, 00:20:58, GigabitEthernet0/0
+
+PIT-ROUTER#sh ipv6 route
+IPv6 Routing Table - 45 entries
+Codes: C - Connected, L - Local, S - Static, R - RIP, B - BGP
+       U - Per-user Static route, M - MIPv6
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       D - EIGRP, EX - EIGRP external
+OE2 ::/0 [110/1]
+     via FE80::2E0:F9FF:FE98:D902, GigabitEthernet0/0
+O   2001:DB8:7A4C:4::/64 [110/1]
+     via 
+O   2001:DB8:7A4C:10::/64 [110/2]
+     via FE80::20C:CFFF:FE96:CB01, GigabitEthernet0/0
+C   2001:DB8:7A4C:11::/64 [0/0]
+     via GigabitEthernet0/1.1, directly connected
+L   2001:DB8:7A4C:11::1/128 [0/0]
+     via GigabitEthernet0/1.1, receive
+C   2001:DB8:7A4C:12::/64 [0/0]
+     via GigabitEthernet0/1.2, directly connected
+L   2001:DB8:7A4C:12::1/128 [0/0]
+     via GigabitEthernet0/1.2, receive
+C   2001:DB8:7A4C:13::/64 [0/0]
+     via GigabitEthernet0/1.3, directly connected
+L   2001:DB8:7A4C:13::1/128 [0/0]
+     via GigabitEthernet0/1.3, receive
+C   2001:DB8:7A4C:14::/64 [0/0]
+     via GigabitEthernet0/1.4, directly connected
+L   2001:DB8:7A4C:14::1/128 [0/0]
+     via GigabitEthernet0/1.4, receive
+C   2001:DB8:7A4C:15::/64 [0/0]
+     via GigabitEthernet0/1.5, directly connected
+L   2001:DB8:7A4C:15::1/128 [0/0]
+     via GigabitEthernet0/1.5, receive
+O   2001:DB8:7A4C:21::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   2001:DB8:7A4C:22::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   2001:DB8:7A4C:23::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   2001:DB8:7A4C:24::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 2001:DB8:7A4C:31::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 2001:DB8:7A4C:32::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 2001:DB8:7A4C:33::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 2001:DB8:7A4C:172::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+C   2001:DB8:7A4C:FFFF::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:7A4C:FFFF:2E0:F7FF:FED7:501/128 [0/0]
+     via GigabitEthernet0/0, receive
+O   FD7A:3C91:B8E2:10::/64 [110/2]
+     via FE80::20C:CFFF:FE96:CB01, GigabitEthernet0/0
+C   FD7A:3C91:B8E2:11::/64 [0/0]
+     via GigabitEthernet0/1.1, directly connected
+L   FD7A:3C91:B8E2:11::1/128 [0/0]
+     via GigabitEthernet0/1.1, receive
+C   FD7A:3C91:B8E2:12::/64 [0/0]
+     via GigabitEthernet0/1.2, directly connected
+L   FD7A:3C91:B8E2:12::1/128 [0/0]
+     via GigabitEthernet0/1.2, receive
+C   FD7A:3C91:B8E2:13::/64 [0/0]
+     via GigabitEthernet0/1.3, directly connected
+L   FD7A:3C91:B8E2:13::1/128 [0/0]
+     via GigabitEthernet0/1.3, receive
+C   FD7A:3C91:B8E2:14::/64 [0/0]
+     via GigabitEthernet0/1.4, directly connected
+L   FD7A:3C91:B8E2:14::1/128 [0/0]
+     via GigabitEthernet0/1.4, receive
+C   FD7A:3C91:B8E2:15::/64 [0/0]
+     via GigabitEthernet0/1.5, directly connected
+L   FD7A:3C91:B8E2:15::1/128 [0/0]
+     via GigabitEthernet0/1.5, receive
+O   FD7A:3C91:B8E2:21::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:22::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:23::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:24::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 FD7A:3C91:B8E2:31::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 FD7A:3C91:B8E2:32::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 FD7A:3C91:B8E2:33::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 FD7A:3C91:B8E2:172::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+C   FD7A:3C91:B8E2:FFFF::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   FD7A:3C91:B8E2:FFFF:2E0:F7FF:FED7:501/128 [0/0]
+     via GigabitEthernet0/0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+
+***HEADQUARTERS***
+HQ_ROUTER#sh run
+Building configuration...
+
+Current configuration : 1562 bytes
+!
+version 15.1
+service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname HQ_ROUTER
+!
+!
+!
+!
+!
+!
+!
+aaa new-model
+!
+!
+!
+!
+!
+clock timezone Eastern -5
+!
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+ipv6 dhcp pool IPV6POOL
+ dns-server 2001:DB8:7A3C:8::8
+ domain-name example.com
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX15245XY1-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name example.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 164.254.0.4 255.255.0.0
+!
+interface GigabitEthernet0/0
+ ip address 10.0.0.4 255.255.255.0
+ ip ospf priority 255
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A4C:4::1/64
+ ipv6 address FD7A:3C91:B8E2:FFFF::4/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/1
+ ip address 10.10.10.1 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A4C:10::1/64
+ ipv6 address FD7A:3C91:B8E2:10::4/64
+ ipv6 nd other-config-flag
+ ipv6 ospf 1 area 0
+ ipv6 dhcp server IPV6POOL
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+!
+router ospf 1
+ log-adjacency-changes
+ auto-cost reference-bandwidth 100000
+ network 10.0.0.0 0.255.255.255 area 0
+ network 169.254.0.0 0.0.255.255 area 0
+!
+ipv6 router ospf 1
+ router-id 169.254.0.4
+ log-adjacency-changes
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list standard VTY
+ permit host 10.10.10.57
+!
+!
+!
+!
+!
+logging 10.10.10.75
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class VTY in
+ transport input ssh
+!
+!
+ntp master 2
+!
+end
+
+HQ_ROUTER#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.0.100 to network 0.0.0.0
+
+     1.0.0.0/24 is subnetted, 1 subnets
+O E2    1.1.1.0/24 [110/20] via 10.0.0.100, 00:22:21, GigabitEthernet0/0
+     2.0.0.0/24 is subnetted, 1 subnets
+O E2    2.2.2.0/24 [110/20] via 10.0.0.100, 00:22:21, GigabitEthernet0/0
+     8.0.0.0/24 is subnetted, 1 subnets
+O E2    8.8.8.0/24 [110/20] via 10.0.0.100, 00:22:21, GigabitEthernet0/0
+     10.0.0.0/8 is variably subnetted, 16 subnets, 2 masks
+C       10.0.0.0/24 is directly connected, GigabitEthernet0/0
+L       10.0.0.4/32 is directly connected, GigabitEthernet0/0
+O       10.1.1.0/24 [110/1100] via 10.0.0.1, 00:22:36, GigabitEthernet0/0
+O       10.1.2.0/24 [110/1100] via 10.0.0.1, 00:22:36, GigabitEthernet0/0
+O       10.1.3.0/24 [110/1100] via 10.0.0.1, 00:22:36, GigabitEthernet0/0
+O       10.1.4.0/24 [110/1100] via 10.0.0.1, 00:22:36, GigabitEthernet0/0
+O       10.1.5.0/24 [110/1100] via 10.0.0.1, 00:22:36, GigabitEthernet0/0
+O       10.2.1.0/24 [110/1100] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+O       10.2.2.0/24 [110/1100] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+O       10.2.3.0/24 [110/1100] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+O       10.2.4.0/24 [110/1100] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+O E2    10.3.1.0/24 [110/20] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+O E2    10.3.2.0/24 [110/20] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+O E2    10.3.3.0/24 [110/20] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+C       10.10.10.0/24 is directly connected, GigabitEthernet0/1
+L       10.10.10.1/32 is directly connected, GigabitEthernet0/1
+     164.254.0.0/16 is variably subnetted, 2 subnets, 2 masks
+C       164.254.0.0/16 is directly connected, Loopback0
+L       164.254.0.4/32 is directly connected, Loopback0
+     169.254.0.0/32 is subnetted, 2 subnets
+O       169.254.1.1/32 [110/112] via 10.0.0.1, 00:22:36, GigabitEthernet0/0
+O       169.254.1.2/32 [110/112] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+     172.16.0.0/24 is subnetted, 1 subnets
+O E2    172.16.1.0/24 [110/20] via 10.0.0.2, 00:22:36, GigabitEthernet0/0
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.100, 00:22:36, GigabitEthernet0/0
+
+HQ_ROUTER#sh ipv6 route
+IPv6 Routing Table - 37 entries
+Codes: C - Connected, L - Local, S - Static, R - RIP, B - BGP
+       U - Per-user Static route, M - MIPv6
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       D - EIGRP, EX - EIGRP external
+OE2 ::/0 [110/1]
+     via FE80::2E0:F9FF:FE98:D902, GigabitEthernet0/0
+C   2001:DB8:7A4C:4::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:7A4C:4::1/128 [0/0]
+     via GigabitEthernet0/0, receive
+C   2001:DB8:7A4C:10::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+L   2001:DB8:7A4C:10::1/128 [0/0]
+     via GigabitEthernet0/1, receive
+O   2001:DB8:7A4C:11::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:12::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:13::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:14::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:15::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   2001:DB8:7A4C:21::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   2001:DB8:7A4C:22::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   2001:DB8:7A4C:23::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   2001:DB8:7A4C:24::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 2001:DB8:7A4C:31::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 2001:DB8:7A4C:32::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 2001:DB8:7A4C:33::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 2001:DB8:7A4C:172::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   2001:DB8:7A4C:FFFF::/64 [110/1]
+     via 
+C   FD7A:3C91:B8E2:10::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+L   FD7A:3C91:B8E2:10::4/128 [0/0]
+     via GigabitEthernet0/1, receive
+O   FD7A:3C91:B8E2:11::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:12::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:13::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:14::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:15::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:21::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:22::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:23::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+O   FD7A:3C91:B8E2:24::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 FD7A:3C91:B8E2:31::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 FD7A:3C91:B8E2:32::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 FD7A:3C91:B8E2:33::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+OE2 FD7A:3C91:B8E2:172::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/0
+C   FD7A:3C91:B8E2:FFFF::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   FD7A:3C91:B8E2:FFFF::4/128 [0/0]
+     via GigabitEthernet0/0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+
+***PERIMETER ROUTER***
+PERIMETER>en
+PERIMETER#sh run
+Building configuration...
+
+Current configuration : 2005 bytes
+!
+version 15.1
+service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname PERIMETER
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524GM37-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name example.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 169.254.0.100 255.255.0.0
+!
+interface GigabitEthernet0/0
+ ip address 2.2.2.2 255.255.255.0
+ ip nat outside
+ ip access-group PunchHole in
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A3C:2::2/64
+!
+interface GigabitEthernet0/1
+ ip address 10.0.0.100 255.255.255.0
+ ip nat inside
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A4C:FFFF::100/64
+ ipv6 address FD7A:3C91:B8E2:FFFF::100/64
+ ipv6 ospf 1 area 0
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ redistribute bgp 65002 subnets 
+ network 10.0.0.0 0.0.0.255 area 0
+ default-information originate
+!
+router bgp 65002
+ bgp log-neighbor-changes
+ no synchronization
+ neighbor 2.2.2.1 remote-as 65001
+ network 2.2.2.0 mask 255.255.255.0
+!
+ipv6 router ospf 1
+ router-id 169.254.0.100
+ default-information originate
+ log-adjacency-changes
+!
+ip nat pool example 2.2.2.10 2.2.2.25 netmask 255.255.255.0
+ip nat inside source list 100 pool example overload
+ip nat inside source static 10.10.10.75 2.2.2.5 
+ip classless
+ip route 0.0.0.0 0.0.0.0 2.2.2.1 
+!
+ip flow-export version 9
+!
+ipv6 route ::/0 2001:DB8:7A3C:2::1
+!
+access-list 100 permit ip 10.0.0.0 0.255.255.255 any
+ip access-list standard VTY
+ permit host 10.10.10.57
+ip access-list extended PunchHole
+ permit tcp any any established
+ permit tcp any host 2.2.2.5 eq www
+ permit tcp any host 2.2.2.5 eq 443
+ permit udp any host 2.2.2.5 eq 514
+ permit icmp any any
+ deny ip any any
+!
+!
+!
+!
+!
+logging 10.10.10.75
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class VTY in
+ login
+ transport input ssh
+!
+!
+!
+end
+
+
+PERIMETER#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 2.2.2.1 to network 0.0.0.0
+
+     1.0.0.0/24 is subnetted, 1 subnets
+B       1.1.1.0/24 [20/0] via 2.2.2.1, 00:00:00
+     2.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C       2.2.2.0/24 is directly connected, GigabitEthernet0/0
+L       2.2.2.2/32 is directly connected, GigabitEthernet0/0
+     8.0.0.0/24 is subnetted, 1 subnets
+B       8.8.8.0/24 [20/2] via 2.2.2.1, 00:00:00
+     10.0.0.0/8 is variably subnetted, 15 subnets, 2 masks
+C       10.0.0.0/24 is directly connected, GigabitEthernet0/1
+L       10.0.0.100/32 is directly connected, GigabitEthernet0/1
+O       10.1.1.0/24 [110/1001] via 10.0.0.1, 00:23:50, GigabitEthernet0/1
+O       10.1.2.0/24 [110/1001] via 10.0.0.1, 00:23:50, GigabitEthernet0/1
+O       10.1.3.0/24 [110/1001] via 10.0.0.1, 00:23:50, GigabitEthernet0/1
+O       10.1.4.0/24 [110/1001] via 10.0.0.1, 00:23:50, GigabitEthernet0/1
+O       10.1.5.0/24 [110/1001] via 10.0.0.1, 00:23:50, GigabitEthernet0/1
+O       10.2.1.0/24 [110/1001] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+O       10.2.2.0/24 [110/1001] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+O       10.2.3.0/24 [110/1001] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+O       10.2.4.0/24 [110/1001] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+O E2    10.3.1.0/24 [110/20] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+O E2    10.3.2.0/24 [110/20] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+O E2    10.3.3.0/24 [110/20] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+O       10.10.10.0/24 [110/101] via 10.0.0.4, 00:24:00, GigabitEthernet0/1
+     169.254.0.0/16 is variably subnetted, 4 subnets, 2 masks
+C       169.254.0.0/16 is directly connected, Loopback0
+L       169.254.0.100/32 is directly connected, Loopback0
+O       169.254.1.1/32 [110/13] via 10.0.0.1, 00:23:50, GigabitEthernet0/1
+O       169.254.1.2/32 [110/13] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+     172.16.0.0/24 is subnetted, 1 subnets
+O E2    172.16.1.0/24 [110/20] via 10.0.0.2, 00:23:50, GigabitEthernet0/1
+S*   0.0.0.0/0 [1/0] via 2.2.2.1
+
+PERIMETER#sh ipv6 route
+IPv6 Routing Table - 36 entries
+Codes: C - Connected, L - Local, S - Static, R - RIP, B - BGP
+       U - Per-user Static route, M - MIPv6
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       D - EIGRP, EX - EIGRP external
+S   ::/0 [1/0]
+     via 2001:DB8:7A3C:2::1
+C   2001:DB8:7A3C:2::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:7A3C:2::2/128 [0/0]
+     via GigabitEthernet0/0, receive
+O   2001:DB8:7A4C:10::/64 [110/2]
+     via FE80::20C:CFFF:FE96:CB01, GigabitEthernet0/1
+O   2001:DB8:7A4C:11::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   2001:DB8:7A4C:12::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   2001:DB8:7A4C:13::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   2001:DB8:7A4C:14::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   2001:DB8:7A4C:15::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   2001:DB8:7A4C:21::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+O   2001:DB8:7A4C:22::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+O   2001:DB8:7A4C:23::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+O   2001:DB8:7A4C:24::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+OE2 2001:DB8:7A4C:31::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+OE2 2001:DB8:7A4C:32::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+OE2 2001:DB8:7A4C:33::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+OE2 2001:DB8:7A4C:172::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+C   2001:DB8:7A4C:FFFF::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+L   2001:DB8:7A4C:FFFF::100/128 [0/0]
+     via GigabitEthernet0/1, receive
+O   FD7A:3C91:B8E2:10::/64 [110/2]
+     via FE80::20C:CFFF:FE96:CB01, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:11::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:12::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:13::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:14::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:15::/64 [110/2]
+     via FE80::2E0:F7FF:FED7:501, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:21::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:22::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:23::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+O   FD7A:3C91:B8E2:24::/64 [110/2]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+OE2 FD7A:3C91:B8E2:31::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+OE2 FD7A:3C91:B8E2:32::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+OE2 FD7A:3C91:B8E2:33::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+OE2 FD7A:3C91:B8E2:172::/64 [110/20]
+     via FE80::2E0:A3FF:FE81:1301, GigabitEthernet0/1
+C   FD7A:3C91:B8E2:FFFF::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+L   FD7A:3C91:B8E2:FFFF::100/128 [0/0]
+     via GigabitEthernet0/1, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+
+***ISP***
+ISP#sh run
+Building configuration...
+
+Current configuration : 1229 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ISP
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX15243V0L-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 1.1.1.2 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A3C:1::2/64
+!
+interface GigabitEthernet0/2
+ ip address 2.2.2.1 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:7A3C:2::1/64
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ redistribute bgp 65001 subnets 
+ network 1.1.1.2 0.0.0.0 area 0
+!
+router bgp 65001
+ bgp log-neighbor-changes
+ no synchronization
+ neighbor 2.2.2.2 remote-as 65002
+ network 1.1.1.0 mask 255.255.255.0
+ network 2.2.2.0 mask 255.255.255.0
+ redistribute ospf 1 
+!
+ip classless
+!
+ip flow-export version 9
+!
+ipv6 route 2001:DB8:7A3C:8::/64 2001:DB8:7A3C:1::1
+ipv6 route 2001:DB8:7A4C::/48 2001:DB8:7A3C:2::2
+!
+!
+!
+!
+!
+!
+logging trap debugging
+logging 2.2.2.5
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+ISP# sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     1.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C       1.1.1.0/24 is directly connected, GigabitEthernet0/1
+L       1.1.1.2/32 is directly connected, GigabitEthernet0/1
+     2.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C       2.2.2.0/24 is directly connected, GigabitEthernet0/2
+L       2.2.2.1/32 is directly connected, GigabitEthernet0/2
+     8.0.0.0/24 is subnetted, 1 subnets
+O       8.8.8.0/24 [110/2] via 1.1.1.1, 00:25:10, GigabitEthernet0/1
+
+ISP#sh ipv6 route
+IPv6 Routing Table - 7 entries
+Codes: C - Connected, L - Local, S - Static, R - RIP, B - BGP
+       U - Per-user Static route, M - MIPv6
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       D - EIGRP, EX - EIGRP external
+C   2001:DB8:7A3C:1::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+L   2001:DB8:7A3C:1::2/128 [0/0]
+     via GigabitEthernet0/1, receive
+C   2001:DB8:7A3C:2::/64 [0/0]
+     via GigabitEthernet0/2, directly connected
+L   2001:DB8:7A3C:2::1/128 [0/0]
+     via GigabitEthernet0/2, receive
+S   2001:DB8:7A3C:8::/64 [1/0]
+     via 2001:DB8:7A3C:1::1
+S   2001:DB8:7A4C::/48 [1/0]
+     via 2001:DB8:7A3C:2::2
+L   FF00::/8 [0/0]
+     via Null0, receive
+
+***FIREWALL***
+ciscoasa#sh run
+ASA Version 9.6(1)
+!
+hostname ciscoasa
+names
+!
+interface GigabitEthernet1/1
+ nameif OUTSIDE
+ security-level 0
+ ip address 1.1.1.1 255.255.255.0
+ ipv6 address 2001:DB8:7A3C:1::1/64
+!
+interface GigabitEthernet1/2
+ nameif INSIDE
+ security-level 0
+ ip address 8.8.8.1 255.255.255.0
+ ipv6 address 2001:DB8:7A3C:8::1/64
+!
+interface GigabitEthernet1/3
+ no nameif
+ no security-level
+ no ip address
+ shutdown
+!
+interface GigabitEthernet1/4
+ no nameif
+ no security-level
+ no ip address
+ shutdown
+!
+interface GigabitEthernet1/5
+ no nameif
+ no security-level
+ no ip address
+ shutdown
+!
+interface GigabitEthernet1/6
+ no nameif
+ no security-level
+ no ip address
+ shutdown
+!
+interface GigabitEthernet1/7
+ no nameif
+ no security-level
+ no ip address
+ shutdown
+!
+interface GigabitEthernet1/8
+ no nameif
+ no security-level
+ no ip address
+ shutdown
+!
+interface Management1/1
+ management-only
+ no nameif
+ no security-level
+ no ip address
+ shutdown
+!
+!
+ipv6 route OUTSIDE ::/0 2001:DB8:7A3C:1::2
+!
+access-list OUTSIDE-IN extended permit icmp any any
+access-list OUTSIDE-IN extended permit udp any host 8.8.8.8 eq domain
+access-list OUTSIDE-IN extended permit tcp any host 8.8.8.100 eq www
+access-list OUTSIDE-IN extended permit tcp any host 8.8.8.100 eq 443
+access-list OUTSIDE-IN extended permit tcp any host 8.8.8.8 eq domain
+!
+!
+access-group OUTSIDE-IN in interface OUTSIDE
+!
+!
+class-map inspection_default
+ match default-inspection-traffic
+!
+policy-map type inspect dns preset_dns_map
+ parameters
+  message-length maximum 512
+policy-map global_policy
+ class inspection_default
+  inspect dns preset_dns_map
+  inspect ftp 
+  inspect http 
+  inspect icmp 
+  inspect tftp 
+!
+service-policy global_policy global
+!
+telnet timeout 5
+ssh timeout 5
+!
+!
+!
+!
+router ospf 1
+ log-adjacency-changes
+ network 1.1.1.0 255.255.255.0 area 0
+ network 8.8.8.0 255.255.255.0 area 0
+!
+
+ciscoasa#sh route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     1.0.0.0/24 is subnetted, 2 subnets
+C       1.0.0.0 255.255.255.0 is directly connected, OUTSIDE, GigabitEthernet1/1
+C       1.1.1.0 255.255.255.0 is directly connected, OUTSIDE, GigabitEthernet1/1
+     2.0.0.0/24 is subnetted, 1 subnets
+O E2    2.2.2.0 255.255.255.0 [110/20] via 1.1.1.2, OUTSIDE, 00:27:35, GigabitEthernet1/1
+     8.0.0.0/24 is subnetted, 2 subnets
+C       8.0.0.0 255.255.255.0 is directly connected, INSIDE, GigabitEthernet1/2
+C       8.8.8.0 255.255.255.0 is directly connected, INSIDE, GigabitEthernet1/2
+
+ciscoasa#sh ipv6 route
+IPv6 Routing Table - 5 entries
+Codes: C - Connected, L - Local, S - Static
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+	           ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+S   ::/0 [1/0]
+     via 2001:DB8:7A3C:1::2, OUTSIDE
+C   2001:DB8:7A3C:1::/64 [0/0]
+     via ::, OUTSIDE
+L   2001:DB8:7A3C:1::1/128 [0/0]
+     via ::, OUTSIDE
+C   2001:DB8:7A3C:8::/64 [0/0]
+     via ::, INSIDE
+L   2001:DB8:7A3C:8::1/128 [0/0]
+     via ::, INSIDE
+L   fe80::/10 [0/0]
+     via ::, OUTSIDE
+     via ::, INSIDE
+L   ff00::/8 [0/0]
+     via ::, OUTSIDE
+     via ::, INSIDE
+
+
