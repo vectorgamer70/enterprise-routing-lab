@@ -7,7 +7,7 @@ This project is a Cisco Packet Tracer network lab developed to implement and pra
 The simulated network includes multiple locations connected through a routed WAN, with enterprise network services and Internet connectivity.
 ## Network Topology
 
-![Network Topology](./Topology/Network-Topology.jpg)
+![Network Topology](./topology/network-topology.jpg)
 
 ## Technologies Implemented
 
