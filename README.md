@@ -5,6 +5,9 @@
 This project is a Cisco Packet Tracer network lab developed to implement and practice multiple routing protocols, IPv4/IPv6 dual-stack networking, and Layer 2 security mechanisms.
 
 The simulated network includes multiple locations connected through a routed WAN, with enterprise network services and Internet connectivity.
+## Network Topology
+
+![Network Topology](./Topology/Network-Topology.jpg)
 
 ## Technologies Implemented
 
